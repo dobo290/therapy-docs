@@ -1,0 +1,1217 @@
+{
+  "format": "physiobase-befund/1",
+  "sections": [
+    {
+      "ID": "patient",
+      "Title": "Patientendaten",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "diag",
+              "Label": "Ärztl. Diagnose"
+            },
+            {
+              "Key": "onset",
+              "Label": "Datum der Schädigung/Erkrankung/OP"
+            },
+            {
+              "Key": "coDiag",
+              "Label": "Nebendiagnosen",
+              "Type": "area"
+            },
+            {
+              "Key": "meds",
+              "Label": "Medikamente und Dosierung",
+              "Type": "area"
+            },
+            {
+              "Key": "contra",
+              "Label": "Kontraindikationen",
+              "Type": "area"
+            },
+            {
+              "Key": "loadLimit",
+              "Label": "Belastbarkeit (ärztl. Vorgaben/Grenze)",
+              "Type": "area"
+            },
+            {
+              "Key": "nursing",
+              "Label": "Hinweise aus der Pflege",
+              "Type": "area"
+            },
+            {
+              "Key": "tools",
+              "Label": "Hilfsmittel",
+              "Type": "area"
+            },
+            {
+              "Key": "firstHyp",
+              "Label": "Erste Hypothese/erwartbare Probleme",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "screening",
+      "Title": "Screening: Red & Yellow Flags",
+      "Parts": [
+        {
+          "Title": "Red Flags (Hinweise auf ernste Pathologie)",
+          "Fields": [
+            {
+              "Key": "rf_cancer",
+              "Label": "Krebserkrankung in der Vorgeschichte",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_weight",
+              "Label": "Ungewollter Gewichtsverlust",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_fever",
+              "Label": "Fieber, Infektzeichen, Immunsuppression",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_night",
+              "Label": "Ruhe-/Nachtschmerz ohne Bewegungsbezug",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_trauma",
+              "Label": "Relevantes Trauma / Osteoporose, Kortison (Fraktur?)",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_cauda",
+              "Label": "Reithosenanästhesie, Blasen-/Mastdarmstörung",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_neuro",
+              "Label": "Progrediente neurologische Ausfälle",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_vasc",
+              "Label": "Hinweise auf TVT/LE, kardiovaskuläre Ursache",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_unwell",
+              "Label": "Allgemeines Krankheitsgefühl, systemische Symptome",
+              "Type": "check"
+            },
+            {
+              "Key": "rf_action",
+              "Label": "Bewertung & Vorgehen",
+              "Placeholder": "z. B. keine Red Flags · Arzt am … informiert · Behandlung nur nach Abklärung",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "Yellow / Blue Flags (Chronifizierungsrisiko)",
+          "Fields": [
+            {
+              "Key": "yf_fear",
+              "Label": "Angst-Vermeidungsverhalten",
+              "Type": "check"
+            },
+            {
+              "Key": "yf_cata",
+              "Label": "Katastrophisieren",
+              "Type": "check"
+            },
+            {
+              "Key": "yf_mood",
+              "Label": "Depressive/pessimistische Symptomatik",
+              "Type": "check"
+            },
+            {
+              "Key": "yf_expect",
+              "Label": "Geringe Erwartung an Besserung, passive Bewältigung",
+              "Type": "check"
+            },
+            {
+              "Key": "yf_work",
+              "Label": "Arbeitsplatzprobleme, Konflikte, fehlende Unterstützung (Blue Flags)",
+              "Type": "check"
+            },
+            {
+              "Key": "screen_tool",
+              "Label": "Screening-Instrument & Ergebnis",
+              "Placeholder": "z. B. STarT Back: mittleres Risiko · Örebro-Kurzform: 52",
+              "Wide": true
+            },
+            {
+              "Key": "yf_action",
+              "Label": "Bewertung & Vorgehen",
+              "Placeholder": "z. B. Aufklärung, graduated activity, Verhaltenstherapie-Anbindung – Termin …",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "anamnese",
+      "Title": "Anamnese",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "anaIntro",
+              "Label": "Einleitende Frage(n)",
+              "Placeholder": "Was führt Sie zu mir? …",
+              "Type": "area",
+              "Rows": 5,
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "Zeitlicher Verlauf",
+          "Table": {
+            "Key": "timeline",
+            "Cols": [
+              {
+                "Key": "date",
+                "Label": "Datum",
+                "Type": "date"
+              },
+              {
+                "Key": "title",
+                "Label": "Ereignis"
+              },
+              {
+                "Key": "note",
+                "Label": "Kurzbeschreibung"
+              }
+            ]
+          }
+        },
+        {
+          "Title": "Körperschema",
+          "Body": true
+        },
+        {
+          "Title": "Schmerz",
+          "Fields": [
+            {
+              "Key": "pain_now",
+              "Label": "NRS gesamt – aktuell (0–10)",
+              "Type": "nrs"
+            },
+            {
+              "Key": "pain_best",
+              "Label": "NRS gesamt – beste 24 h",
+              "Type": "nrs"
+            },
+            {
+              "Key": "pain_worst",
+              "Label": "NRS gesamt – schlimmste 24 h",
+              "Type": "nrs"
+            }
+          ],
+          "Table": {
+            "Key": "pain",
+            "Cols": [
+              {
+                "Key": "lok",
+                "Label": "Lokalisation",
+                "Placeholder": "z. B. vorderes Knie links"
+              },
+              {
+                "Key": "nrs",
+                "Label": "NRS (0–10)",
+                "Placeholder": "0–10",
+                "Type": "number"
+              },
+              {
+                "Key": "mech",
+                "Label": "Schmerzmechanismus",
+                "Type": "select",
+                "Options": [
+                  "",
+                  "nozizeptiv",
+                  "neurogen",
+                  "zentral generiert"
+                ]
+              },
+              {
+                "Key": "sub",
+                "Label": "Subtyp (nur nozizeptiv)",
+                "Type": "select",
+                "Options": [
+                  "",
+                  "mechanisch",
+                  "hypoxisch",
+                  "entzündlich"
+                ],
+                "DependsOnCol": "mech",
+                "DependsValue": "nozizeptiv"
+              }
+            ],
+            "Diff": [
+              "nrs"
+            ]
+          }
+        },
+        {
+          "Fields": [
+            {
+              "Key": "24h",
+              "Label": "24h-Verlauf",
+              "Type": "area"
+            },
+            {
+              "Key": "provo",
+              "Label": "Provokation",
+              "Type": "area"
+            },
+            {
+              "Key": "lind",
+              "Label": "Linderung"
+            },
+            {
+              "Key": "S/I",
+              "Label": "Schwere/Irritierbarkeit"
+            },
+            {
+              "Key": "nas",
+              "Label": "NAS nach Situation, Qualität etc.",
+              "Type": "area"
+            },
+            {
+              "Key": "anaLoad",
+              "Label": "Alltägliche Belastung (Beruf, Sport, Hobby, Tätigkeit)",
+              "Type": "area"
+            },
+            {
+              "Key": "envPos",
+              "Label": "Umweltfaktoren – positiv",
+              "Type": "area"
+            },
+            {
+              "Key": "envNeg",
+              "Label": "Umweltfaktoren – negativ",
+              "Type": "area"
+            }
+          ]
+        },
+        {
+          "Title": "Allgemeiner Eindruck, Orientierung, Psyche, Kognition, Adhärenz",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "psyche",
+              "Label": "Psyche"
+            },
+            {
+              "Key": "cognition",
+              "Label": "Kognition"
+            },
+            {
+              "Key": "adh",
+              "Label": "Compliance/Adhärenz/Sonstiges",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "inspektion",
+      "Title": "Inspektion",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "inspection",
+              "Label": "Inspektionsbefund (Alignment, Haut, Ödeme, Narben, Atmung etc.)",
+              "Type": "area",
+              "Wide": true
+            },
+            {
+              "Key": "insp_subj",
+              "Label": "Subjektive Wahrnehmung (Suggestiv)",
+              "Placeholder": "Eindruck aus den Schilderungen der Patientin/des Patienten und aus der Inspektion – was legen Bericht und Bild nahe? Bewusst subjektiv, getrennt vom objektiven Befund",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "bps",
+      "Title": "Psychosoziale Anamnese",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "bps_family",
+              "Label": "Familie/soziales Netz",
+              "Type": "area"
+            },
+            {
+              "Key": "bps_home",
+              "Label": "Wohn-/Lebenssituation",
+              "Type": "area"
+            },
+            {
+              "Key": "bps_work",
+              "Label": "Beruf/Arbeitsbelastung",
+              "Type": "area"
+            },
+            {
+              "Key": "bps_leisure",
+              "Label": "Freizeit/Aktivität",
+              "Type": "area"
+            },
+            {
+              "Key": "bps_activity",
+              "Label": "Körperliche Aktivität",
+              "Placeholder": "Art, Min./Woche moderat/intensiv, Krafttraining?",
+              "Type": "area"
+            },
+            {
+              "Key": "bps_sleep",
+              "Label": "Schlaf",
+              "Type": "area"
+            },
+            {
+              "Key": "bps_expect",
+              "Label": "Vorstellungen & Erwartungen des Patienten",
+              "Placeholder": "Eigene Erklärung der Beschwerden, erwarteter Verlauf, Wunsch an die Behandlung",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "hyp-anam",
+      "Title": "Hypothese nach Anamnese",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "hypAfterAnam",
+              "Label": "",
+              "Type": "area",
+              "Rows": 4,
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "exam",
+      "Title": "Körperliche Untersuchung – Basis",
+      "Parts": [
+        {
+          "Title": "ROM (Neutral-Null)",
+          "Table": {
+            "Key": "rom",
+            "Cols": [
+              {
+                "Key": "joint",
+                "Label": "Gelenk",
+                "Placeholder": "z. B. Knie re"
+              },
+              {
+                "Key": "move",
+                "Label": "Bewegung",
+                "Placeholder": "Flex/Ext"
+              },
+              {
+                "Key": "act",
+                "Label": "Aktiv",
+                "Placeholder": "0-0-130"
+              },
+              {
+                "Key": "pass",
+                "Label": "Passiv"
+              },
+              {
+                "Key": "end",
+                "Label": "Endgefühl",
+                "Placeholder": "z. B. elastisch"
+              }
+            ],
+            "Match": [
+              "joint",
+              "move"
+            ],
+            "Diff": [
+              "act",
+              "pass",
+              "end"
+            ]
+          }
+        },
+        {
+          "Title": "MFP (Muskelkraftprüfung)",
+          "Fields": [
+            {
+              "Key": "mfp-allgemein",
+              "Label": "Allgemein",
+              "Placeholder": "z. B. Seitenvergleich, Ermüdung",
+              "Wide": true
+            }
+          ],
+          "Table": {
+            "Key": "mfp",
+            "Cols": [
+              {
+                "Key": "muscle",
+                "Label": "Muskel / Gruppe",
+                "Placeholder": "z. B. Quadrizeps"
+              },
+              {
+                "Key": "right",
+                "Label": "rechts (0–5)",
+                "Placeholder": "z. B. 4+"
+              },
+              {
+                "Key": "left",
+                "Label": "links (0–5)",
+                "Placeholder": "z. B. 4"
+              }
+            ],
+            "Match": [
+              "muscle"
+            ],
+            "Diff": [
+              "right",
+              "left"
+            ]
+          }
+        },
+        {
+          "Title": "Umfangmessung",
+          "Collapsible": true,
+          "Table": {
+            "Key": "circ",
+            "Cols": [
+              {
+                "Key": "point",
+                "Label": "Messpunkt",
+                "Placeholder": "z. B. 10 cm unter Patella"
+              },
+              {
+                "Key": "right",
+                "Label": "rechts (cm)"
+              },
+              {
+                "Key": "left",
+                "Label": "links (cm)"
+              }
+            ],
+            "Match": [
+              "point"
+            ],
+            "Diff": [
+              "right",
+              "left"
+            ]
+          }
+        },
+        {
+          "Title": "Spezifische Tests",
+          "Table": {
+            "Key": "tests",
+            "Cols": [
+              {
+                "Key": "test",
+                "Label": "Test",
+                "Placeholder": "z. B. Lachman",
+                "List": "dl-tests"
+              },
+              {
+                "Key": "side",
+                "Label": "Seite",
+                "Type": "select",
+                "Options": [
+                  "",
+                  "re",
+                  "li",
+                  "bds",
+                  "–"
+                ]
+              },
+              {
+                "Key": "result",
+                "Label": "Ergebnis",
+                "Type": "select",
+                "Options": [
+                  "",
+                  "positiv",
+                  "negativ",
+                  "fraglich"
+                ]
+              },
+              {
+                "Key": "note",
+                "Label": "Bemerkung",
+                "Placeholder": "z. B. Schmerz reproduziert, Endgefühl"
+              }
+            ],
+            "Match": [
+              "test",
+              "side"
+            ],
+            "Diff": [
+              "result"
+            ]
+          }
+        },
+        {
+          "Title": "Assessments & PROMs (Messwerte für den Verlauf)",
+          "Table": {
+            "Key": "measures",
+            "Cols": [
+              {
+                "Key": "tool",
+                "Label": "Instrument",
+                "Placeholder": "z. B. ODI, TUG",
+                "List": "dl-measures"
+              },
+              {
+                "Key": "value",
+                "Label": "Wert",
+                "Placeholder": "z. B. 34"
+              },
+              {
+                "Key": "unit",
+                "Label": "Einheit / Max.",
+                "Placeholder": "z. B. % · s · /80"
+              },
+              {
+                "Key": "note",
+                "Label": "Bemerkung"
+              }
+            ],
+            "Match": [
+              "tool"
+            ],
+            "Diff": [
+              "value"
+            ]
+          }
+        },
+        {
+          "Title": "Ganganalyse",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "gait",
+              "Label": "",
+              "Placeholder": "Gangphase, Spurbreite, Armpendel, Ausweichmechanismen …",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "Tests/Assessments",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "assess",
+              "Label": "",
+              "Placeholder": "Durchführung, Auffälligkeiten (Werte bitte in die Tabelle oben)",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "Sensibilität/Wahrnehmung",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "sens",
+              "Label": "",
+              "Placeholder": "Reflextests, Dermatome …",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "Neurologische Untersuchung",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "neuro_derm",
+              "Label": "Sensibilität nach Dermatomen",
+              "Type": "area"
+            },
+            {
+              "Key": "neuro_myo",
+              "Label": "Kennmuskeln/Myotome",
+              "Type": "area"
+            },
+            {
+              "Key": "neuro_reflex",
+              "Label": "Reflexe (MER, Babinski)",
+              "Type": "area"
+            },
+            {
+              "Key": "neuro_dyn",
+              "Label": "Neurodynamik (SLR, Slump, ULNT, PKB)",
+              "Type": "area"
+            }
+          ]
+        },
+        {
+          "Title": "Sicherheitstests",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "safetyNeuro",
+              "Label": "",
+              "Placeholder": "z. B. Instabilitätstests HWS, vaskuläre Tests",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "frageboegen",
+      "Title": "Fragebögen",
+      "Parts": [
+        {
+          "Questionnaires": true
+        }
+      ]
+    },
+    {
+      "ID": "ortho",
+      "Title": "Chirurgie/Orthopädie",
+      "Specialty": true,
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "or_jointProv",
+              "Label": "Gelenktest/Provokation",
+              "Type": "area"
+            },
+            {
+              "Key": "or_len",
+              "Label": "Muskellänge – Details",
+              "Type": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "gyn-geb",
+      "Title": "Gynäkologie – Geburtshilfe",
+      "Specialty": true,
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "gg_gravida",
+              "Label": "Schwangerschaften (Gravida)"
+            },
+            {
+              "Key": "gg_para",
+              "Label": "Geburten (Para)"
+            },
+            {
+              "Key": "gg_pregCourse",
+              "Label": "Schwangerschaftsverlauf",
+              "Type": "area"
+            },
+            {
+              "Key": "gg_pregFindings",
+              "Label": "Auffälligkeiten in der Schwangerschaft",
+              "Type": "area"
+            },
+            {
+              "Key": "gg_mode",
+              "Label": "Geburtsmodus"
+            },
+            {
+              "Key": "gg_birthCourse",
+              "Label": "Geburtsverlauf",
+              "Type": "area"
+            },
+            {
+              "Key": "gg_position",
+              "Label": "Gebärposition"
+            },
+            {
+              "Key": "gg_comp",
+              "Label": "Komplikationen",
+              "Type": "area"
+            }
+          ]
+        },
+        {
+          "Title": "Angaben zum Kind",
+          "Collapsible": true,
+          "Fields": [
+            {
+              "Key": "gg_apgar",
+              "Label": "APGAR"
+            },
+            {
+              "Key": "gg_child",
+              "Label": "Name/Geschlecht"
+            },
+            {
+              "Key": "gg_stats",
+              "Label": "Größe/Gewicht/KU"
+            }
+          ]
+        },
+        {
+          "Fields": [
+            {
+              "Key": "gg_pelvic",
+              "Label": "Beckenbodenbefund",
+              "Type": "area"
+            },
+            {
+              "Key": "gg_abdomen",
+              "Label": "Bauchbefund",
+              "Type": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "gyn-uro",
+      "Title": "Gynäkologie/Urologie",
+      "Specialty": true,
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "gu_pelvic",
+              "Label": "Beckenbodenbefund",
+              "Type": "area"
+            },
+            {
+              "Key": "gu_abdomen",
+              "Label": "Bauchbefund",
+              "Type": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "innere",
+      "Title": "Innere Medizin",
+      "Specialty": true,
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "im_pulse_point",
+              "Label": "Puls (Messpunkt)"
+            },
+            {
+              "Key": "im_pulse_freqs",
+              "Label": "Frequenz Ruhe/Belastung/nachher",
+              "Placeholder": "z. B. 68 / 102 / 80"
+            },
+            {
+              "Key": "im_pulse_rhythm",
+              "Label": "Pulsrhythmus",
+              "Type": "select",
+              "Options": [
+                "",
+                "regelmäßig",
+                "unregelmäßig"
+              ]
+            },
+            {
+              "Key": "im_pulse_fill",
+              "Label": "Pulsfüllung"
+            },
+            {
+              "Key": "im_rr",
+              "Label": "RR (Ruhe/Belastung/nachher)",
+              "Placeholder": "z. B. 120/70 / …"
+            },
+            {
+              "Key": "im_meds",
+              "Label": "Beeinflussende Medikamente"
+            },
+            {
+              "Key": "im_breath",
+              "Label": "Atemdiagramm (CSV/CSL/CAL/CAV | ARL/MI/ME)",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "Thrombosedruckpunkte (positiv)",
+          "Fields": [
+            {
+              "Key": "im_payr",
+              "Label": "Payr",
+              "Type": "check"
+            },
+            {
+              "Key": "im_homann",
+              "Label": "Homans",
+              "Type": "check"
+            },
+            {
+              "Key": "im_adduct",
+              "Label": "Adduktoren",
+              "Type": "check"
+            },
+            {
+              "Key": "im_meyer",
+              "Label": "Meyer",
+              "Type": "check"
+            },
+            {
+              "Key": "im_bisgard",
+              "Label": "Bisgaard",
+              "Type": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "neuro",
+      "Title": "Neurologie",
+      "Specialty": true,
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "ne_tone",
+              "Label": "Muskeltonus (Spastik, Klonus, Rigor, Tremor, Akinese, FoG, Ataxie)",
+              "Type": "area",
+              "Wide": true
+            },
+            {
+              "Key": "ne_sens",
+              "Label": "Sensibilität (Seitenvergleich)",
+              "Type": "area"
+            },
+            {
+              "Key": "ne_prop",
+              "Label": "Propriozeption (UEX/OEX)",
+              "Type": "area"
+            },
+            {
+              "Key": "ne_balance",
+              "Label": "Romberg/Einbeinstand",
+              "Type": "area"
+            },
+            {
+              "Key": "ne_reflex",
+              "Label": "Holding/Placing/Mirroring",
+              "Type": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "paedo",
+      "Title": "Pädiatrie",
+      "Specialty": true,
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "pa_breath",
+              "Label": "Atmung (Sekret, Husten, Atemgeräusche, Atelektasen …)",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_vitals",
+              "Label": "Vitalfunktionen (Herzfrequenz, Puls, RR)",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_tone",
+              "Label": "Muskeltonus",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_fine",
+              "Label": "Feinmotorik",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_gmfcs",
+              "Label": "GMFCS"
+            },
+            {
+              "Key": "pa_mac",
+              "Label": "MACS"
+            },
+            {
+              "Key": "pa_adl",
+              "Label": "ADL/Selbstständigkeit",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_move",
+              "Label": "Bewegungsanalyse",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_play",
+              "Label": "Situations-/Spielverhalten",
+              "Type": "area"
+            },
+            {
+              "Key": "pa_assess",
+              "Label": "Assessments",
+              "Type": "area"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "hyp-exam",
+      "Title": "Hypothese nach körperlicher Untersuchung",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "hypAfterExam",
+              "Label": "Arbeitshypothese",
+              "Placeholder": "Was spricht dafür (Anamnese, Tests, Messwerte)?",
+              "Type": "area",
+              "Rows": 4,
+              "Wide": true
+            },
+            {
+              "Key": "ddx",
+              "Label": "Differenzialdiagnosen",
+              "Placeholder": "Alternative Erklärungen – und was dagegen spricht",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "icf",
+      "Title": "ICF – Hauptproblem und Problemanalyse",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "icf_part",
+              "Label": "Partizipationsebene",
+              "Type": "area"
+            },
+            {
+              "Key": "icf_activity",
+              "Label": "Aktivitätsebene",
+              "Type": "area"
+            },
+            {
+              "Key": "icf_body",
+              "Label": "Funktions- und Strukturebene",
+              "Type": "area",
+              "Wide": true
+            },
+            {
+              "Key": "goal_patient",
+              "Label": "Patienten-/Angehörigenziel",
+              "Type": "area"
+            },
+            {
+              "Key": "goal_pt",
+              "Label": "PT-Ziel (SMART)",
+              "Type": "area"
+            },
+            {
+              "Key": "goal_agreement",
+              "Label": "Zielvereinbarung",
+              "Type": "area",
+              "Wide": true
+            }
+          ]
+        },
+        {
+          "Title": "PSFS – Patientenspezifische Funktionsskala (0 = nicht möglich, 10 = wie vor dem Problem)",
+          "Table": {
+            "Key": "psfs",
+            "Cols": [
+              {
+                "Key": "activity",
+                "Label": "Aktivität (vom Patienten genannt)",
+                "Placeholder": "z. B. Treppe steigen 2 Stockwerke"
+              },
+              {
+                "Key": "score",
+                "Label": "0–10",
+                "Type": "number"
+              }
+            ],
+            "Match": [
+              "activity"
+            ],
+            "Diff": [
+              "score"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "ID": "prognosis",
+      "Title": "Prognose mit Begründung",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "prognosis",
+              "Label": "",
+              "Type": "area",
+              "Rows": 4,
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "plan",
+      "Title": "Therapieplan",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "plan",
+              "Label": "Plan (Methoden, Frequenz, Edukation, Heimprogramm, Hilfsmittel)",
+              "Type": "area",
+              "Rows": 5,
+              "Wide": true
+            },
+            {
+              "Key": "plan_evidence",
+              "Label": "Begründung / Evidenz",
+              "Placeholder": "Leitlinie, Studienlage, Protokoll aus der Wissensdatenbank",
+              "Type": "area",
+              "Wide": true
+            },
+            {
+              "Key": "plan_reassess",
+              "Label": "Re-Assessment geplant",
+              "Placeholder": "z. B. nach 6 Behandlungen: NRS, PSFS, ODI"
+            },
+            {
+              "Key": "consent",
+              "Label": "Aufklärung über Befund, Prognose und Plan erfolgt; Einwilligung liegt vor",
+              "Type": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ID": "zusatz",
+      "Title": "Zusätzliche Notizen",
+      "Parts": [
+        {
+          "Fields": [
+            {
+              "Key": "zusatz",
+              "Label": "",
+              "Type": "area",
+              "Rows": 4,
+              "Wide": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "Key": "pain",
+      "Char": "⚡︎",
+      "Name": "Schmerz"
+    },
+    {
+      "Key": "swelling",
+      "Char": "(( ))",
+      "Name": "Schwellung"
+    },
+    {
+      "Key": "fracture",
+      "Char": "#",
+      "Name": "Fraktur"
+    },
+    {
+      "Key": "tender",
+      "Char": "×",
+      "Name": "Druckschmerz"
+    },
+    {
+      "Key": "lesion",
+      "Char": "●",
+      "Name": "Läsion"
+    },
+    {
+      "Key": "radiating",
+      "Char": "→",
+      "Name": "Ausstrahlung"
+    },
+    {
+      "Key": "sensory",
+      "Char": "≈",
+      "Name": "Sensibilitätsstörung"
+    }
+  ],
+  "views": [
+    {
+      "Name": "Vorne",
+      "Image": "/static/body/body-front.png",
+      "W": 1000,
+      "H": 3093
+    },
+    {
+      "Name": "Hinten",
+      "Image": "/static/body/body-back.png",
+      "W": 1000,
+      "H": 2905
+    },
+    {
+      "Name": "Seitlich",
+      "Image": "/static/body/body-side.png",
+      "W": 814,
+      "H": 3999
+    }
+  ]
+}

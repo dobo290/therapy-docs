@@ -1,0 +1,67 @@
+{
+  "format": "physiobase-befund-index/1",
+  "templates": [
+    {
+      "id": "ergo-icf",
+      "name": "Ergotherapeutischer Befund (ICF-orientiert)",
+      "version": "0.1.0",
+      "profession": "occupational-therapy",
+      "language": "de",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PhysioBase",
+      "description": "ICF-oriented occupational therapy assessment: referral and context, red and yellow flags, occupational profile, activity analysis, body functions, cognition and perception, environment and aids, outcome measures, goals, treatment plan and prognosis, with optional specialty sections.",
+      "review_status": "draft",
+      "tags": [
+        "icf",
+        "occupational-therapy",
+        "activities-of-daily-living",
+        "environment",
+        "goals"
+      ],
+      "path": "assessments/ergo-icf",
+      "sections": 15,
+      "fields": 123
+    },
+    {
+      "id": "logo-icf",
+      "name": "Logopädischer Befund (ICF-orientiert)",
+      "version": "0.1.0",
+      "profession": "speech-therapy",
+      "language": "de",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PhysioBase",
+      "description": "ICF-oriented speech and language therapy assessment: referral and context, history, red and yellow flags, communication and participation, language system, speech, voice, orofacial function, swallowing, outcome measures, plan and prognosis, with optional paediatric, neurogenic and fluency sections.",
+      "review_status": "draft",
+      "tags": [
+        "icf",
+        "speech-therapy",
+        "language",
+        "voice",
+        "swallowing"
+      ],
+      "path": "assessments/logo-icf",
+      "sections": 17,
+      "fields": 133
+    },
+    {
+      "id": "physio-standard",
+      "name": "Physiotherapeutischer Befund (ICF-orientiert)",
+      "version": "1.0.0",
+      "profession": "physiotherapy",
+      "language": "de",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PhysioBase",
+      "description": "The assessment form built into PhysioBase: patient data, red and yellow flags, history, inspection, physical examination, ICF problem analysis, prognosis and treatment plan, with optional specialty sections and a body chart.",
+      "review_status": "not-reviewed",
+      "tags": [
+        "icf",
+        "screening",
+        "body-chart",
+        "outcome-measures"
+      ],
+      "path": "assessments/physio-standard",
+      "sections": 19,
+      "fields": 146
+    }
+  ]
+}

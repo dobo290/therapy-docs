@@ -1,0 +1,48 @@
+# GitLab pipeline: tests, template check and the security scans of the
+# "Secure" tab. The project is mirrored from the Forge repository; the real
+# build runs in the Forge CI.
+stages:
+  - test
+  - security
+
+default:
+  image: mirror.gcr.io/library/golang:1.27.4
+  interruptible: true
+
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+
+variables:
+  GOFLAGS: -buildvcs=false
+  AST_ENABLE_MR_PIPELINES: "true"
+
+test:
+  stage: test
+  cache:
+    key: go-$CI_COMMIT_REF_SLUG
+    paths:
+      - .gocache/
+  variables:
+    GOCACHE: $CI_PROJECT_DIR/.gocache
+  script:
+    - go vet ./...
+    - go install gotest.tools/gotestsum@latest
+    - $(go env GOPATH)/bin/gotestsum --format testname --junitfile report.xml --
+      -race -shuffle=on -count=1 -p 4 -parallel 4 -timeout=900s -covermode=atomic -coverprofile=coverage.out ./...
+    - go tool cover -func=coverage.out | tail -1
+    # Fails when a generated manifest.json, schema.json or index.json is stale.
+    - go run ./cmd/befundbuild check
+  coverage: '/total:\s+(\d+\.\d+)%/'
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    paths:
+      - coverage.out
+    expire_in: 4 weeks
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG

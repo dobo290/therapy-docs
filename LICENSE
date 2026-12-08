@@ -1,0 +1,37 @@
+PhysioBase Befundbogen
+Copyright (C) 2026 The PhysioBase Authors
+
+This repository contains two kinds of material with different licences.
+
+1. Assessment forms (content)
+   ----------------------------
+
+   Everything under assessments/ (source.md, manifest.json, schema.json) and the
+   generated catalogue index.json are licensed under the Creative Commons
+   Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0). The full
+   text is in LICENSES/CC-BY-SA-4.0.txt, the human-readable summary is at
+   https://creativecommons.org/licenses/by-sa/4.0/.
+
+   Each manifest also names the licence of its form. Attribution: name the form
+   and its author, link to this repository and to the licence, and distribute
+   modified versions under the same licence.
+
+2. Code
+   ------
+
+   The compiler (cmd/, internal/), the tests, the build and CI configuration and
+   the documentation under docs/ are licensed under the GNU Affero General
+   Public License, version 3 only (AGPL-3.0-only). The full text is in
+   LICENSES/AGPL-3.0-only.txt.
+
+   SPDX-License-Identifier: AGPL-3.0-only
+
+   This program is free software: you can redistribute it and/or modify it under
+   the terms of the GNU Affero General Public License as published by the Free
+   Software Foundation, version 3. This program is distributed in the hope that
+   it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+   warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+   Affero General Public License for more details.
+
+If a file is covered by both (for example a documentation page that quotes a
+form), the stricter licence of the two applies to that file.
