@@ -85,9 +85,10 @@ tags: icf, occupational-therapy, activities-of-daily-living, environment, goals
 
 - Betätigung oder Ziel {#goal ph="z. B. Anziehen Oberkörper selbstständig" match}
 - ICF-Code {#code ph="z. B. d540"}
-- Ausgangslage {#baseline ph="z. B. 3 von 10" diff}
-- Zielwert {#target ph="z. B. 8 von 10" diff}
 - Messmethode {#measure ph="z. B. Beobachtung, Zielerreichungsskala"}
+- Ausgangswert {#baseline ph="z. B. 3 von 10"}
+- Aktuell {#current ph="z. B. 6 von 10" diff}
+- Zielwert {#target ph="z. B. 8 von 10"}
 - Erreicht am {#reached type="date"}
 
 ## Betätigungsanalyse {#activities}
@@ -96,7 +97,7 @@ tags: icf, occupational-therapy, activities-of-daily-living, environment, goals
 
 - Aktivität {#activity ph="z. B. Anziehen Oberkörper" match}
 - Bereich {#area type="select" options="Selbstversorgung, Haushalt, Mobilität, Arbeit/Ausbildung, Freizeit/Spiel, Soziales"}
-- Selbstständigkeit {#independence type="select" options="selbstständig, teilweise selbstständig, Übernahme erforderlich, nicht möglich"}
+- Selbstständigkeit {#independence type="select" options="selbstständig, teilweise selbstständig, Übernahme erforderlich, nicht möglich" diff}
 - Hilfsmittel oder Anpassung {#aids ph="z. B. Duschhocker, verlängerter Griff"}
 - Bemerkung {#note ph="z. B. benötigt Pause nach 5 Minuten"}
 

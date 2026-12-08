@@ -86,9 +86,10 @@ tags: icf, speech-therapy, language, voice, swallowing
 
 - Ziel {#goal ph="z. B. im Gespräch verständlich bleiben" match}
 - ICF-Code {#code ph="z. B. d350"}
-- Ausgangslage {#baseline ph="z. B. 4 von 10" diff}
-- Zielwert {#target ph="z. B. 8 von 10" diff}
 - Messmethode {#measure ph="z. B. Beobachtung, Skala, Sprachprobe"}
+- Ausgangswert {#baseline ph="z. B. 4 von 10"}
+- Aktuell {#current ph="z. B. 6 von 10" diff}
+- Zielwert {#target ph="z. B. 8 von 10"}
 - Erreicht am {#reached type="date"}
 
 ## Kommunikation und Sprache im Alltag {#kommunikation}

@@ -20,7 +20,7 @@
       ],
       "path": "assessments/ergo-icf",
       "sections": 15,
-      "fields": 123
+      "fields": 124
     },
     {
       "id": "logo-icf",
@@ -41,7 +41,7 @@
       ],
       "path": "assessments/logo-icf",
       "sections": 17,
-      "fields": 133
+      "fields": 134
     },
     {
       "id": "physio-standard",

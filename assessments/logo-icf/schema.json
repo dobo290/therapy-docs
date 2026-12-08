@@ -295,19 +295,24 @@
                 "Placeholder": "z. B. d350"
               },
               {
+                "Key": "measure",
+                "Label": "Messmethode",
+                "Placeholder": "z. B. Beobachtung, Skala, Sprachprobe"
+              },
+              {
                 "Key": "baseline",
-                "Label": "Ausgangslage",
+                "Label": "Ausgangswert",
                 "Placeholder": "z. B. 4 von 10"
+              },
+              {
+                "Key": "current",
+                "Label": "Aktuell",
+                "Placeholder": "z. B. 6 von 10"
               },
               {
                 "Key": "target",
                 "Label": "Zielwert",
                 "Placeholder": "z. B. 8 von 10"
-              },
-              {
-                "Key": "measure",
-                "Label": "Messmethode",
-                "Placeholder": "z. B. Beobachtung, Skala, Sprachprobe"
               },
               {
                 "Key": "reached",
@@ -319,8 +324,7 @@
               "goal"
             ],
             "Diff": [
-              "baseline",
-              "target"
+              "current"
             ]
           }
         }
