@@ -16,23 +16,24 @@ func Counts(s Schema) (sections, fields int) {
 }
 
 // Entry turns a manifest and its compiled schema into one catalogue row. path is
-// the directory inside the repository, for example "assessments/ergo-icf".
+// the directory inside the repository, for example "assessments/occupational-therapy-icf".
 func Entry(path string, m Manifest, s Schema) IndexEntry {
 	sections, fields := Counts(s)
 	return IndexEntry{
-		ID:           m.ID,
-		Name:         m.Name,
-		Version:      m.Version,
-		Profession:   m.Profession,
-		Language:     m.Language,
-		Licence:      m.Licence,
-		Author:       m.Author,
-		Description:  m.Description,
-		ReviewStatus: m.ReviewStatus,
-		Tags:         m.Tags,
-		Path:         path,
-		Sections:     sections,
-		Fields:       fields,
+		ID:            m.ID,
+		Name:          m.Name,
+		Version:       m.Version,
+		Profession:    m.Profession,
+		Language:      m.Language,
+		TranslationOf: m.TranslationOf,
+		Licence:       m.Licence,
+		Author:        m.Author,
+		Description:   m.Description,
+		ReviewStatus:  m.ReviewStatus,
+		Tags:          m.Tags,
+		Path:          path,
+		Sections:      sections,
+		Fields:        fields,
 	}
 }
 

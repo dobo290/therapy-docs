@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"os"
 
-	"forge.gpl-nas.de/physiobase-befundbogen/internal/template"
+	"forge.gpl-nas.de/therapy-docs/internal/template"
 )
 
 const usage = `usage: befundbuild <command> [flags] [root]
@@ -183,22 +183,49 @@ func check(r template.Repo) error {
 		fmt.Printf("FAIL   %s\n", fmt.Sprintf(format, args...))
 	}
 
+	sources := make(map[string]template.Template, len(ids))
 	for _, id := range ids {
 		t, err := r.LoadSource(id)
 		if err != nil {
 			fail("%s: %v", id, err)
 			continue
 		}
+		sources[id] = t
 		if t.Manifest.ID != id {
 			fail("%s: manifest id %q does not match the directory name", id, t.Manifest.ID)
 		}
-		problems := template.Check(t.Manifest, t.Schema)
-		for _, p := range problems {
+		for _, p := range template.Check(t.Manifest, t.Schema) {
 			if p.Severity == template.Error {
 				fail("%s: %s", id, p)
 			} else {
 				fmt.Printf("warn   %s: %s\n", id, p)
 			}
+		}
+	}
+
+	// Translations must keep the structure of their base form.
+	for _, id := range ids {
+		t, ok := sources[id]
+		if !ok || t.Manifest.TranslationOf == "" {
+			continue
+		}
+		base, ok := sources[t.Manifest.TranslationOf]
+		if !ok {
+			fail("%s: translation of %q, which is not a template in this repository", id, t.Manifest.TranslationOf)
+			continue
+		}
+		if base.Manifest.Language == t.Manifest.Language {
+			fmt.Printf("warn   %s: translation and base form both declare language %q\n", id, base.Manifest.Language)
+		}
+		for _, diff := range template.CompareStructure(base.Schema, t.Schema) {
+			fail("%s: translation of %s differs: %s", id, base.ID, diff)
+		}
+	}
+
+	for _, id := range ids {
+		t, ok := sources[id]
+		if !ok {
+			continue
 		}
 		built, err := r.LoadBuilt(id)
 		if err != nil {
@@ -209,7 +236,7 @@ func check(r template.Repo) error {
 			fail("%s: %v (run befundbuild build)", id, err)
 		}
 		sections, fields := template.Counts(t.Schema)
-		fmt.Printf("ok     %-18s %2d sections, %3d fields\n", id, sections, fields)
+		fmt.Printf("ok     %-26s %2d sections, %3d fields\n", id, sections, fields)
 	}
 
 	idx, err := r.BuildIndex()
@@ -218,7 +245,7 @@ func check(r template.Repo) error {
 	} else if err := verifyGenerated(r.IndexPath(), idx); err != nil {
 		fail("%v (run befundbuild build)", err)
 	} else {
-		fmt.Printf("ok     %-18s %2d templates\n", "index.json", len(idx.Templates))
+		fmt.Printf("ok     %-26s %2d templates\n", "index.json", len(idx.Templates))
 	}
 
 	if failed > 0 {

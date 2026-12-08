@@ -13,6 +13,7 @@ name: "Demo (ICF)"
 version: 0.1.0
 profession: demo
 language: de
+translation_of: base
 licence: CC-BY-SA-4.0
 author: "Test, Author"
 description: "A small form: with colon, comma and \"quote\""
@@ -70,6 +71,7 @@ func TestParseDemoSource(t *testing.T) {
 		Version:           "0.1.0",
 		Profession:        "demo",
 		Language:          "de",
+		TranslationOf:     "base",
 		Licence:           "CC-BY-SA-4.0",
 		Author:            "Test, Author",
 		Description:       `A small form: with colon, comma and "quote"`,

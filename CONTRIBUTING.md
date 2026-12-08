@@ -19,9 +19,10 @@ recorded; the instruments themselves are maintained in the application.
 - **No McKenzie/MDT material.** The concept is protected; do not submit its
   forms or its classification algorithm.
 - **No patient data.** Examples, placeholders and test fixtures must be invented.
-- **German UI labels, English repository text.** Form content is in the language
-  the form declares (`language` in the manifest); documentation, commit messages
-  and review notes are English.
+- **English first.** Documentation, commit messages and review notes are
+  English, and new forms are written in English. A form declares its content
+  language in the manifest; editions in other languages are translations of the
+  English form (see below).
 - **No diagnosis, no billing.** The form records what the therapist found and
   plans. Decision support and billing belong to the application, not to a
   template.
@@ -36,7 +37,7 @@ of the compiler is **AGPL-3.0-only**; see `LICENSE`.
 1. Copy an existing template as a starting point:
 
    ```sh
-   cp -r assessments/ergo-icf assessments/my-form
+   cp -r assessments/occupational-therapy-icf assessments/my-form
    ```
 
 2. Set the front matter: a new `id`, `name`, `version: 0.1.0`,
@@ -56,6 +57,25 @@ of the compiler is **AGPL-3.0-only**; see `LICENSE`.
    hand; `make build` writes them.
 5. Commit `source.md` and the generated files together. A commit that changes
    only the JSON or only the source fails CI.
+
+## Adding a translation
+
+Keep the English form as the base and add an edition that changes only the
+texts:
+
+1. Copy the base form to `assessments/<base>-<lang>` and set `id`, `name`,
+   `language` and `translation_of: <base>` in the front matter.
+2. Translate the section and part titles, the labels, the placeholders, the
+   text of the options and the manifest `description`. Do **not** translate
+   keys; rename nothing, reorder nothing, add no fields.
+3. `depends` values are option texts, so translate them too and make sure they
+   match the translated option.
+4. Run `make check`. It compares the translation with its base form and reports
+   every structural difference.
+
+The same rule applies when a form changes: a translation must follow, otherwise
+CI fails. That is intentional — a translation that silently loses a field is
+worse than a red build.
 
 ## Review
 

@@ -7,10 +7,10 @@ import (
 
 // Format is the value of the compiled schema's "format" field. A reader must
 // refuse a file that does not carry this exact string.
-const Format = "physiobase-befund/1"
+const Format = "physiobase-form/1"
 
 // IndexFormat is the same marker for the catalogue.
-const IndexFormat = "physiobase-befund-index/1"
+const IndexFormat = "physiobase-form-index/1"
 
 // attr is one token of an attribute block: a bare flag or a name with a value.
 type attr struct {

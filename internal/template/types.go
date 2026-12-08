@@ -88,6 +88,7 @@ type Manifest struct {
 	Version           string   `json:"version"`
 	Profession        string   `json:"profession"`
 	Language          string   `json:"language"`
+	TranslationOf     string   `json:"translation_of,omitempty"`
 	Licence           string   `json:"licence"`
 	Author            string   `json:"author"`
 	Description       string   `json:"description"`
@@ -105,17 +106,18 @@ type Index struct {
 
 // IndexEntry is one row of the catalogue.
 type IndexEntry struct {
-	ID           string   `json:"id"`
-	Name         string   `json:"name"`
-	Version      string   `json:"version"`
-	Profession   string   `json:"profession"`
-	Language     string   `json:"language"`
-	Licence      string   `json:"licence"`
-	Author       string   `json:"author"`
-	Description  string   `json:"description"`
-	ReviewStatus string   `json:"review_status"`
-	Tags         []string `json:"tags,omitempty"`
-	Path         string   `json:"path"`
-	Sections     int      `json:"sections"`
-	Fields       int      `json:"fields"`
+	ID            string   `json:"id"`
+	Name          string   `json:"name"`
+	Version       string   `json:"version"`
+	Profession    string   `json:"profession"`
+	Language      string   `json:"language"`
+	TranslationOf string   `json:"translation_of,omitempty"`
+	Licence       string   `json:"licence"`
+	Author        string   `json:"author"`
+	Description   string   `json:"description"`
+	ReviewStatus  string   `json:"review_status"`
+	Tags          []string `json:"tags,omitempty"`
+	Path          string   `json:"path"`
+	Sections      int      `json:"sections"`
+	Fields        int      `json:"fields"`
 }

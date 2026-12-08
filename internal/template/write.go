@@ -17,6 +17,9 @@ func Write(w io.Writer, m Manifest, s Schema) error {
 	writeScalar(&b, "version", m.Version)
 	writeScalar(&b, "profession", m.Profession)
 	writeScalar(&b, "language", m.Language)
+	if m.TranslationOf != "" {
+		writeScalar(&b, "translation_of", m.TranslationOf)
+	}
 	writeScalar(&b, "licence", m.Licence)
 	writeScalar(&b, "author", m.Author)
 	writeScalar(&b, "description", m.Description)

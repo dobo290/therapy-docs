@@ -87,6 +87,14 @@ func Check(m Manifest, s Schema) []Problem {
 	if m.ReviewStatus != "" && !contains(statuses, m.ReviewStatus) {
 		add("manifest: review_status %q is not one of %v", m.ReviewStatus, statuses)
 	}
+	if m.TranslationOf != "" {
+		if !sectionIDPattern.MatchString(m.TranslationOf) {
+			add("manifest: translation_of %q must be a template id", m.TranslationOf)
+		}
+		if m.TranslationOf == m.ID {
+			add("manifest: translation_of must not point at the form itself")
+		}
+	}
 
 	if s.Format != Format {
 		add("schema: format %q, expected %q", s.Format, Format)

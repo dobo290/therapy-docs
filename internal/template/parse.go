@@ -137,6 +137,8 @@ func (p *parser) setManifestField(key, value string) error {
 		p.manifest.Profession = value
 	case "language":
 		p.manifest.Language = value
+	case "translation_of":
+		p.manifest.TranslationOf = value
 	case "licence":
 		p.manifest.Licence = value
 	case "author":

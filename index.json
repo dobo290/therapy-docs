@@ -1,12 +1,34 @@
 {
-  "format": "physiobase-befund-index/1",
+  "format": "physiobase-form-index/1",
   "templates": [
     {
-      "id": "ergo-icf",
+      "id": "occupational-therapy-icf",
+      "name": "Occupational Therapy Assessment (ICF-oriented)",
+      "version": "0.1.0",
+      "profession": "occupational-therapy",
+      "language": "en",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PhysioBase",
+      "description": "ICF-oriented occupational therapy assessment: referral and context, red and yellow flags, occupational profile, activity analysis, body functions, cognition and perception, environment and equipment, outcome measures, goals, treatment plan and prognosis, with optional specialty sections.",
+      "review_status": "draft",
+      "tags": [
+        "icf",
+        "occupational-therapy",
+        "activities-of-daily-living",
+        "environment",
+        "goals"
+      ],
+      "path": "assessments/occupational-therapy-icf",
+      "sections": 15,
+      "fields": 124
+    },
+    {
+      "id": "occupational-therapy-icf-de",
       "name": "Ergotherapeutischer Befund (ICF-orientiert)",
       "version": "0.1.0",
       "profession": "occupational-therapy",
       "language": "de",
+      "translation_of": "occupational-therapy-icf",
       "licence": "CC-BY-SA-4.0",
       "author": "PhysioBase",
       "description": "ICF-oriented occupational therapy assessment: referral and context, red and yellow flags, occupational profile, activity analysis, body functions, cognition and perception, environment and aids, outcome measures, goals, treatment plan and prognosis, with optional specialty sections.",
@@ -18,33 +40,12 @@
         "environment",
         "goals"
       ],
-      "path": "assessments/ergo-icf",
+      "path": "assessments/occupational-therapy-icf-de",
       "sections": 15,
       "fields": 124
     },
     {
-      "id": "logo-icf",
-      "name": "Logopädischer Befund (ICF-orientiert)",
-      "version": "0.1.0",
-      "profession": "speech-therapy",
-      "language": "de",
-      "licence": "CC-BY-SA-4.0",
-      "author": "PhysioBase",
-      "description": "ICF-oriented speech and language therapy assessment: referral and context, history, red and yellow flags, communication and participation, language system, speech, voice, orofacial function, swallowing, outcome measures, plan and prognosis, with optional paediatric, neurogenic and fluency sections.",
-      "review_status": "draft",
-      "tags": [
-        "icf",
-        "speech-therapy",
-        "language",
-        "voice",
-        "swallowing"
-      ],
-      "path": "assessments/logo-icf",
-      "sections": 17,
-      "fields": 134
-    },
-    {
-      "id": "physio-standard",
+      "id": "physiotherapy-icf",
       "name": "Physiotherapeutischer Befund (ICF-orientiert)",
       "version": "1.0.0",
       "profession": "physiotherapy",
@@ -59,9 +60,52 @@
         "body-chart",
         "outcome-measures"
       ],
-      "path": "assessments/physio-standard",
+      "path": "assessments/physiotherapy-icf",
       "sections": 19,
       "fields": 146
+    },
+    {
+      "id": "speech-therapy-icf",
+      "name": "Speech and Language Therapy Assessment (ICF-oriented)",
+      "version": "0.1.0",
+      "profession": "speech-therapy",
+      "language": "en",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PhysioBase",
+      "description": "ICF-oriented speech and language therapy assessment: referral and context, history, red and yellow flags, communication and participation, language system, speech, voice, orofacial function, swallowing, outcome measures, plan and prognosis, with optional paediatric, neurogenic and fluency sections.",
+      "review_status": "draft",
+      "tags": [
+        "icf",
+        "speech-therapy",
+        "language",
+        "voice",
+        "swallowing"
+      ],
+      "path": "assessments/speech-therapy-icf",
+      "sections": 17,
+      "fields": 134
+    },
+    {
+      "id": "speech-therapy-icf-de",
+      "name": "Logopädischer Befund (ICF-orientiert)",
+      "version": "0.1.0",
+      "profession": "speech-therapy",
+      "language": "de",
+      "translation_of": "speech-therapy-icf",
+      "licence": "CC-BY-SA-4.0",
+      "author": "PhysioBase",
+      "description": "ICF-oriented speech and language therapy assessment: referral and context, history, red and yellow flags, communication and participation, language system, speech, voice, orofacial function, swallowing, outcome measures, plan and prognosis, with optional paediatric, neurogenic and fluency sections.",
+      "review_status": "draft",
+      "tags": [
+        "icf",
+        "speech-therapy",
+        "language",
+        "voice",
+        "swallowing"
+      ],
+      "path": "assessments/speech-therapy-icf-de",
+      "sections": 17,
+      "fields": 134
     }
   ]
 }

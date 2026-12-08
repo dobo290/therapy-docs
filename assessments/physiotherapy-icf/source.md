@@ -1,5 +1,5 @@
 ---
-id: physio-standard
+id: physiotherapy-icf
 name: "Physiotherapeutischer Befund (ICF-orientiert)"
 version: 1.0.0
 profession: physiotherapy
@@ -7,7 +7,7 @@ language: de
 licence: CC-BY-SA-4.0
 author: PhysioBase
 description: "The assessment form built into PhysioBase: patient data, red and yellow flags, history, inspection, physical examination, ICF problem analysis, prognosis and treatment plan, with optional specialty sections and a body chart."
-homepage: "https://github.com/dobo290/physiobase"
+homepage: "https://github.com/dobo290/therapy-docs"
 minimum_app_version: 0.27.0
 review_status: not-reviewed
 tags: icf, screening, body-chart, outcome-measures

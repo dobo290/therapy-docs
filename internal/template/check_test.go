@@ -83,6 +83,16 @@ func TestCheckFindings(t *testing.T) {
 			want: "review_status",
 		},
 		{
+			name: "translation points at itself",
+			edit: func(m *Manifest, _ *Schema) { m.TranslationOf = m.ID },
+			want: "must not point at the form itself",
+		},
+		{
+			name: "translation with an invalid id",
+			edit: func(m *Manifest, _ *Schema) { m.TranslationOf = "Base Form" },
+			want: "must be a template id",
+		},
+		{
 			name: "wrong format",
 			edit: func(_ *Manifest, s *Schema) { s.Format = "other/1" },
 			want: "format",

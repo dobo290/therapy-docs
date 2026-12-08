@@ -33,7 +33,8 @@ These keys become the manifest:
 | `name` | yes | display name of the form |
 | `version` | yes | `MAJOR.MINOR.PATCH` |
 | `profession` | yes | `physiotherapy`, `occupational-therapy`, `speech-therapy` … |
-| `language` | yes | language of the **content**, e.g. `de` |
+| `language` | yes | language of the **content**, e.g. `en` or `de` |
+| `translation_of` | no | id of the form this one translates (see §7) |
 | `licence` | yes | `CC-BY-SA-4.0` for this repository |
 | `author` | yes | who wrote the form |
 | `description` | yes | one or two English sentences for the catalogue |
@@ -140,11 +141,42 @@ that a generated file and a hand-written one always agree:
    difference — but a file reformatted by an editor or an older dump with
    explicit empty values is flagged as out of date.
 
-## 7. Rules checked by `befundbuild check`
+## 7. Translations
+
+A translation is a separate template, not a variant inside one file. It keeps
+every key, type, table and option count of its base form and changes only the
+texts:
+
+```markdown
+---
+id: speech-therapy-icf-de
+name: "Logopädischer Befund (ICF-orientiert)"
+language: de
+translation_of: speech-therapy-icf
+…
+---
+```
+
+Rules:
+
+- the id is free but conventionally `<base>-<lang>`
+- `translation_of` names the base form in the same repository
+- keys, section ids, part order, field types, `rows`, `wide`, `depends` targets,
+  table keys, `match`/`diff`, `list` and the number of options must be identical
+- labels, section and part titles, placeholders, option texts and the manifest
+  `name`/`description` are translated
+- `depends` **values** are option texts, so they are translated too — the
+  compiler checks that each one exists within its own form
+
+`befundbuild check` compares every translation with its base form and fails on
+any structural difference. That keeps translations interchangeable: the same
+record can be rendered in every language that has an edition.
+
+## 8. Rules checked by `befundbuild check`
 
 - manifest: all required keys present, `id` matches the directory, version and
   review status known
-- schema: format marker `physiobase-befund/1`, at least one section, unique
+- schema: format marker `physiobase-form/1`, at least one section, unique
   section ids, unique field keys across the whole form, unique table keys,
   unique column keys per table
 - fields: known types, `rows` only on areas, `options` only on selects,
@@ -157,14 +189,15 @@ that a generated file and a hand-written one always agree:
 - generated files: `manifest.json`, `schema.json` and `index.json` are byte for
   byte what the compiler writes
 
-## 8. Round trip
+## 9. Round trip
 
 `Write` and `Parse` are inverse: loading a compiled schema, writing it as
 Markdown and parsing it again yields the same value. A test enforces this for
-every template in the repository (`go test ./...`), and `physio-standard` exists
+every template in the repository (`go test ./...`), and `physiotherapy-icf`
+exists
 partly to prove it against a large, real form.
 
-## 9. Limits
+## 10. Limits
 
 - one file per form, no includes
 - no multi-line values in the front matter

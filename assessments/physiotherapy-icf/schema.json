@@ -1,5 +1,5 @@
 {
-  "format": "physiobase-befund/1",
+  "format": "physiobase-form/1",
   "sections": [
     {
       "ID": "patient",

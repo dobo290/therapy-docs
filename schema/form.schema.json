@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://forge.gpl-nas.de/physiobase-befundbogen/schema/befund.schema.json",
+  "$id": "https://forge.gpl-nas.de/therapy-docs/schema/form.schema.json",
   "title": "PhysioBase Befundbogen",
   "description": "A compiled assessment form. Generated from source.md; do not edit by hand.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "sections"],
   "properties": {
-    "format": {"const": "physiobase-befund/1"},
+    "format": {"const": "physiobase-form/1"},
     "sections": {
       "type": "array",
       "minItems": 1,
