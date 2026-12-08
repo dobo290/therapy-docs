@@ -26,8 +26,7 @@ go install golang.org/x/vuln/cmd/govulncheck@latest
 
 [[steps]]
 name = "tidy"
-# The checkout has no .git, so compare copies instead of using git diff.
-run_sh = "cd project && cp go.mod /tmp/go.mod && cp go.sum /tmp/go.sum 2>/dev/null || true; go mod tidy && diff /tmp/go.mod go.mod && (test ! -f /tmp/go.sum || diff /tmp/go.sum go.sum) && go mod verify"
+run_sh = "cd project && sh scripts/tidy-check.sh"
 
 [[steps]]
 name = "format"

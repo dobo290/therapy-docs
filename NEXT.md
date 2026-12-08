@@ -47,8 +47,9 @@ schema/                        JSON Schema for manifest, compiled form and catal
    roadmap entry for the template registry. Development there is still paused.
 5. **Remotes** — Forge, GitHub and GitLab (as decided), plus the GitHub release
    page and wiki are not created.
-6. Optional: a third example form in another language, and a `make fmt`/CI step
-   that also checks Markdown tables if the format grows.
+6. Optional: a third example form in another language; optional help text per
+   field (`help="…"`) — that needs a new key in the compiled JSON and support in
+   PhysioBase before it can be added.
 
 ## Regenerating the built-in form
 

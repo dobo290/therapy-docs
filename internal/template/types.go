@@ -18,7 +18,6 @@ type Field struct {
 	Wide         bool     `json:"Wide,omitempty"`
 	DependsOn    string   `json:"DependsOn,omitempty"`
 	DependsValue string   `json:"DependsValue,omitempty"`
-	Help         string   `json:"Help,omitempty"` // nur in der Quelle, nicht im JSON
 }
 
 // Col is one column of a table part.
@@ -31,7 +30,6 @@ type Col struct {
 	List         string   `json:"List,omitempty"`
 	DependsOnCol string   `json:"DependsOnCol,omitempty"`
 	DependsValue string   `json:"DependsValue,omitempty"`
-	Help         string   `json:"Help,omitempty"`
 }
 
 // Table is the tabular part of a section.

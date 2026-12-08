@@ -26,6 +26,9 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Tidy
+        run: sh scripts/tidy-check.sh
+
       - name: Format
         run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
 
