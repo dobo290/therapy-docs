@@ -27,6 +27,8 @@ application is German-first today.
 
 - Compiler `cmd/befundbuild` (`build`, `export`, `check`), parser, writer,
   validator, catalogue, repository layout.
+- `docs/forms.md` describes every form (purpose, contents, review status); the
+  speech therapy forms declare `profession: speech-language-pathology`.
 - Format marker `physiobase-form/1`, catalogue marker
   `physiobase-form-index/1`.
 - Round trip proven: `physiotherapy-icf` is exported from the PhysioBase schema,

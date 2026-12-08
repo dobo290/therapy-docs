@@ -24,8 +24,9 @@ primary editions here are English, with German editions of the two new forms.
 | `speech-therapy-icf-de` | Logopädischer Befund (ICF-orientiert) | de | speech-therapy | 0.1.0 | draft |
 
 `index.json` is generated from the manifests, so it is always up to date.
-`physiotherapy-icf` is the form built into PhysioBase (German); an English
-edition is a welcome contribution.
+`docs/forms.md` describes every form: who it is for, what it covers and how far
+its clinical review has come. `physiotherapy-icf` is the form built into
+PhysioBase (German); an English edition is a welcome contribution.
 
 ## Build and check
 
